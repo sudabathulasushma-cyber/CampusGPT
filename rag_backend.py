@@ -10,11 +10,11 @@ from pypdf import PdfReader
 # -----------------------------
 # 1. Gemini Configuration
 # -----------------------------
+import streamlit as st
 
 load_dotenv()
 
-GOOGLE_API_KEY = os.getenv("GOOGLE_API_KEY")
-
+GOOGLE_API_KEY = os.getenv("GOOGLE_API_KEY") or st.secrets.get("GOOGLE_API_KEY")
 if not GOOGLE_API_KEY:
     raise ValueError("GOOGLE_API_KEY not found. Check your .env file.")
 
